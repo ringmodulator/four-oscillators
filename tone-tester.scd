@@ -1,3 +1,5 @@
+s.options.numInputBusChannels = 0;
+
 (
 s.options.blockSize = 64; // Can be set to any power of 2. 64 is the default.
 s.options.hardwareBufferSize = 64;
@@ -17,7 +19,7 @@ SynthDef(
 	{
 		| out = 0, freq = 110, ffreq = 220, res = 0.5, mul = 0.5 |
 		var osc, filter;
-		osc = SinOsc.ar(freq: freq, mul: mul.lag(0.5));
+		osc = LFTri.ar(freq: freq, mul: mul.lag(0.5));
 		filter = MoogLadder.ar(in: osc, ffreq: ffreq, res: res);
 		Out.ar(out, filter * mul);
 	}
@@ -25,9 +27,9 @@ SynthDef(
 )
 
 (
-var freq = 110, freqLow = 100, freqHigh = 120, ffreq = 220, ffreqLow = 180, ffreqHigh = 260;
+var freq = 110, freqLow = 108, freqHigh = 112, ffreq = 220, ffreqLow = 216, ffreqHigh = 226;
 
-w = Window("Oscillations", Rect(850, 50, 400, 800))
+w = Window("Oscillations", Rect(850, 50, 400, 675))
 .front
 .alwaysOnTop_(true);
 
